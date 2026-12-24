@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Zelda: Oni Link Begins</string>
+    <string name="preparing">Preparing game data… %1$d%%</string>
+    <string name="prep_error">Could not prepare the game data: %1$s</string>
+    <string name="retry">Retry</string>
+
+    <string name="crash_title">The game stopped unexpectedly last time</string>
+    <string name="crash_hint">Please press Share and send this report to the developer (Telegram: @thesoim). It shows exactly where the game stopped.</string>
+    <string name="crash_share">Share report</string>
+    <string name="crash_continue">Continue</string>
+</resources>

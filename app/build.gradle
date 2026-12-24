@@ -1,0 +1,130 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'thesoim.zelda.onilink'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "thesoim.zelda.onilink"
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.0"
+
+        ndk {
+            // ARM64 (modern devices) + ARM32 (older devices)
+            abiFilters 'arm64-v8a', 'armeabi-v7a'
+        }
+        externalNativeBuild {
+            cmake {
+                arguments "-DANDROID_STL=c++_static", "-DANDROID_ARM_NEON=TRUE"
+                cppFlags "-std=c++14", "-O2", "-w"
+                cFlags "-O2"
+            }
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    externalNativeBuild {
+        cmake {
+            path 'src/main/cpp/CMakeLists.txt'
+        }
+    }
+
+    // Game data (png/ogg/map) must stay uncompressed inside the APK.
+    androidResources {
+        noCompress ''
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Debug-keystore signing so that `assembleRelease` yields an installable APK.
+            // Replace with your own signingConfig before publishing.
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    lint {
+        abortOnError false
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Dependency fetching: SDL2_image + SDL2_mixer (game source and SDL2 itself are in the ZIP)
+// ---------------------------------------------------------------------------
+def cppDir = file('src/main/cpp')
+
+def downloadTo = { String url, File out ->
+    out.parentFile.mkdirs()
+    def conn = new URL(url).openConnection()
+    conn.setRequestProperty('User-Agent', 'Mozilla/5.0 (ZeldaOniLink build)')
+    conn.setConnectTimeout(30000)
+    conn.setReadTimeout(120000)
+    out.withOutputStream { os -> os << conn.inputStream }
+}
+
+def fetchArchive = { String name, List<String> urls, File dest ->
+    if (new File(dest, '.fetched').exists()) {
+        return
+    }
+    File tmp = new File(buildDir, "fetch/${name}")
+    delete(tmp)
+    tmp.mkdirs()
+    File archive = null
+    String lastError = ''
+    for (String url : urls) {
+        try {
+            logger.lifecycle("Downloading ${name}: ${url}")
+            archive = new File(tmp, url.endsWith('.zip') ? 'src.zip' : 'src.tar.gz')
+            downloadTo(url, archive)
+            break
+        } catch (Exception e) {
+            lastError = e.toString()
+            archive = null
+        }
+    }
+    if (archive == null) {
+        throw new GradleException("Could not download ${name} (${lastError}). " +
+                "Download it manually and extract it into ${dest} (see README.md).")
+    }
+    File unpack = new File(tmp, 'x')
+    copy {
+        from(archive.name.endsWith('.zip') ? zipTree(archive) : tarTree(archive))
+        into unpack
+    }
+    File top = unpack.listFiles().find { it.isDirectory() }
+    delete(dest)
+    dest.parentFile.mkdirs()
+    ant.move(file: top, tofile: dest)
+    new File(dest, '.fetched').text = 'ok'
+}
+
+tasks.register('fetchDependencies') {
+    group = 'zelda port'
+    description = 'Downloads SDL2_image and SDL2_mixer (pinned release tarballs).'
+    doLast {
+        fetchArchive('SDL2_image', [
+                'https://github.com/libsdl-org/SDL_image/releases/download/release-2.8.4/SDL2_image-2.8.4.tar.gz'
+        ], new File(cppDir, 'deps/SDL2_image'))
+        fetchArchive('SDL2_mixer', [
+                'https://github.com/libsdl-org/SDL_mixer/releases/download/release-2.8.0/SDL2_mixer-2.8.0.tar.gz'
+        ], new File(cppDir, 'deps/SDL2_mixer'))
+    }
+}
+
+tasks.matching {
+    it.name == 'preBuild' || it.name.startsWith('configureCMake') || it.name.startsWith('generateJsonModel')
+}.configureEach {
+    dependsOn 'fetchDependencies'
+}
