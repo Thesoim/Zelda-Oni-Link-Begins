@@ -1,0 +1,14 @@
+.gradle/
+build/
+app/build/
+app/.cxx/
+local.properties
+*.iml
+.idea/
+tools/host-test/ztest
+tools/host-test/out/
+app/src/main/cpp/deps/SDL2_image/
+app/src/main/cpp/deps/SDL2_mixer/
+
+__pycache__/
+*.py[cod]
