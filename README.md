@@ -1,38 +1,58 @@
 <p align="center">
-  <img src="docs/assets/oni-link-cover.svg" alt="Zelda: Oni Link Begins — Android port" width="100%">
+  <img src="docs/assets/project-thumbnail.png" alt="The Legend of Zelda: Oni Link Begins — Solarus Edition" width="700">
 </p>
 
 <h1 align="center">Zelda: Oni Link Begins — Android Port</h1>
 
-<p align="center">A faithful Android adaptation of the classic top-down adventure, rebuilt for touchscreens while preserving its original 4:3 presentation.</p>
+<p align="center">Bring the classic top-down adventure to Android with responsive touch controls, gamepad support, and a carefully preserved 4:3 game view.</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Platform-Android-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android">
   <img src="https://img.shields.io/badge/Engine-SDL2-16395B?style=flat-square" alt="SDL2">
-  <img src="https://img.shields.io/badge/Status-Playable-4C8A4B?style=flat-square" alt="Playable">
+  <img src="https://img.shields.io/badge/ABI-arm64--v8a%20%7C%20armeabi--v7a-4C8A4B?style=flat-square" alt="Supported Android ABIs">
 </p>
 
-## The adventure, rebuilt for Android
+## The Android port
 
-Explore the original Zelda: Oni Link Begins experience on Android with responsive pixel-art touch controls and physical gamepad support. The port keeps the landscape 4:3 game view intact and places controls in the surrounding side margins.
+The game runs in landscape orientation with its original 4:3 proportions. Pixel-art controls sit in the side margins, can be repositioned and resized, and fade away while menus are open. Physical gamepads are supported alongside autosave and in-app crash reports.
 
-English, Russian, and Arabic are available, with automatic language selection from the device. Touch controls can be repositioned and resized, fade away in menus, and work alongside autosave and in-app crash reports.
+English, Russian, and Arabic are available. The app can select a language from the device settings or let players choose it in-game.
 
-## Screenshots
+## Gameplay gallery
 
-<p align="center">
-  <img src="docs/assets/gameplay-controls.png" alt="Gameplay with the Android touch controls displayed around the game view" width="49%">
-  <img src="docs/assets/gameplay-dungeon.png" alt="Oni Link exploring a green dungeon on Android" width="49%">
-</p>
+<table>
+  <tbody>
+    <tr>
+      <td width="50%" align="center">
+        <img src="docs/assets/gameplay-dungeon.png" alt="Oni Link exploring a green dungeon on Android" width="100%">
+        <br><sub>Dungeon exploration</sub>
+      </td>
+      <td width="50%" align="center">
+        <img src="docs/assets/gameplay-controls.png" alt="Gameplay with the Android touch controls displayed around the game view" width="100%">
+        <br><sub>Gameplay with touch controls</sub>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 ## Touch controls
 
-<p align="center">
-  <img src="docs/assets/touch-controls.png" alt="Pixel-art Android touch button layout" width="46%">
-  <img src="docs/assets/touch-controls.gif" alt="Animated preview of the touch controls" width="46%">
-</p>
+<table>
+  <tbody>
+    <tr>
+      <td width="50%" align="center">
+        <img src="docs/assets/touch-controls.png" alt="Pixel-art Android touch button layout" width="100%">
+        <br><sub>Touch button layout</sub>
+      </td>
+      <td width="50%" align="center">
+        <img src="docs/assets/touch-controls.gif" alt="Animated preview of the touch controls" width="100%">
+        <br><sub>Animated control preview</sub>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
-The on-screen layout includes a directional pad, action buttons, and quick-access game controls. Supported physical controllers can be used as well.
+The controls include a directional pad, action buttons, and quick-access game functions. Their layout is designed to keep the game view clear while playing on a touchscreen.
 
 ## Build
 
